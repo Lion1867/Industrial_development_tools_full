@@ -1,0 +1,17 @@
+name: pro09-prod
+
+services:
+  web:
+    image: localhost:5099/pro09-web:1.0
+    pull_policy: always
+    restart: always
+    env_file: .env.prod
+    cpus: 0.5
+    mem_limit: 128m
+    memswap_limit: 128m
+    ports:
+      - "127.0.0.1:5010:5001"
+
+  db:
+    restart: always
+    env_file: .env.prod

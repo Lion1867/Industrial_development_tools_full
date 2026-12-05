@@ -1,0 +1,10 @@
+name: pro06
+services:
+  load:
+    image: python:3.8-slim
+    command: ["python", "-u", "/lab/load.py"]
+    volumes:
+      - ./load.py:/lab/load.py:ro
+    cpus: 0.5
+    mem_limit: 128m
+    memswap_limit: 128m
