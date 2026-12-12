@@ -1,0 +1,8 @@
+# Образ для деплоя берётся из локального release-репозитория Artifactory.
+services:
+  app:
+    image: localhost:8081/docker-release-local/pipeline-lab:1.0.1
+    container_name: demo-app
+    ports:
+      - "8080:8000"
+    restart: unless-stopped
