@@ -1,0 +1,45 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Install') {
+            steps {
+                sh 'python3 -m venv venv && venv/bin/python -m pip install -r app/requirements.txt'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'rm -f report.xml && venv/bin/python -m pytest app/tests -v --junitxml=report.xml'
+            }
+            post {
+                always {
+                    junit 'report.xml'
+                }
+            }
+        }
+
+        stage('Deploy') {
+            when {
+                anyOf {
+                    branch 'main'
+                    expression {
+                        return !env.BRANCH_NAME && env.GIT_BRANCH == 'origin/main'
+                    }
+                }
+            }
+            steps {
+                echo 'Deploy from main (demo)'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully'
+        }
+        failure {
+            echo 'Pipeline failed'
+        }
+    }
+}

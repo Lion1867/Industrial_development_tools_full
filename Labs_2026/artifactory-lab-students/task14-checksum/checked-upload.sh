@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # checked-upload.sh — загрузка с проверкой контрольной суммы на приёме
 # ВПИШИТЕ пароль и сумму из вывода: shasum -a 256 myapp-1.0.1.tar.gz
-PASSWORD="${ART_PASSWORD:?Задайте ART_PASSWORD}"
+PASSWORD="@Dbrnjhbz!1867"
 SUM="0000"
 
 curl -u admin:$PASSWORD \

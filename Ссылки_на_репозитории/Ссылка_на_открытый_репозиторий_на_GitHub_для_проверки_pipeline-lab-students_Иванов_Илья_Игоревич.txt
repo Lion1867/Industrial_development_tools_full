@@ -1,0 +1,1 @@
+﻿Ссылка на репозиторий на GitHub, содержащий выполненное домашнее задание - pipeline-lab-students (lesson1 и lesson2): https://github.com/Lion1867/pipeline-lab
