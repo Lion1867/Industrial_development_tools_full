@@ -1,1 +1,0 @@
-﻿Ссылка на папку в репозитории на GitHub, содержащую выполненное домашнее задание 1 - artifactory-lab-students (task1 - task15): https://github.com/Lion1867/Industrial_development_tools_full/tree/main/Labs_2026/artifactory-lab-students
